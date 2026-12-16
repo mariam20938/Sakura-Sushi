@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKURA SUSHI | ساكورا سوشي - اطلب الآن عبر واتساب</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#111111',
+                            green: '#00A859',
+                            greenHover: '#008f4c',
+                            whatsapp: '#25D366',
+                            sakura: '#E11D48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-[#111111] font-sans antialiased selection:bg-[#00A859] selection:text-white pb-24">
+
+    <!-- Top Sticky White Header (Styled closely after eatbirds.co.uk screenshot) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xs">
+        <div class="max-w-5xl mx-auto px-4 pt-3 pb-2.5">
+            <!-- Top Row: Hamburger | Brand Name | Search, Settings, Cart -->
+            <div class="flex items-center justify-between">
+                <!-- Hamburger Menu Button -->
+                <button onclick="toggleMobileMenu()" aria-label="القائمة" class="p-2.5 -mr-2 text-[#222222] hover:bg-gray-100 rounded-full transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+
+                <!-- Brand Wordmark -->
+                <a href="#" class="flex items-center gap-1.5 tracking-tight">
+                    <span class="text-xl sm:text-2xl font-black tracking-wide text-[#2B2623] uppercase">SAKURA SUSHI</span>
+                    <span class="text-lg">🍣</span>
+                </a>
+
+                <!-- Action Icons: Search, Customer/Owner Settings, Cart -->
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="focusSearch()" aria-label="بحث في المنيو" class="p-2.5 text-[#222222] hover:bg-gray-100 rounded-full transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+                        </svg>
+                    </button>
+                    <button onclick="openSettingsModal()" aria-label="إعدادات رقم الواتساب" title="إعدادات رقم الواتساب" class="p-2.5 text-[#222222] hover:bg-gray-100 rounded-full transition relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <span class="absolute top-2 right-2 w-2 h-2 bg-[#00A859] rounded-full"></span>
+                    </button>
+                    <button onclick="openCartDrawer()" aria-label="سلة الطلبات" class="p-2.5 -ml-2 text-[#222222] hover:bg-gray-100 rounded-full transition relative">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        <span id="headerCartBadge" class="hidden absolute -top-0.5 -left-0.5 bg-[#111111] text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centered Black Pill CTA ("اطلب الآن" matching "Order now" in reference image) -->
+            <div class="flex justify-center pt-1.5">
+                <a 
+                    id="headerWhatsappLink"
+                    href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="bg-[#111111] hover:bg-neutral-800 active:scale-95 text-white font-bold text-sm px-8 py-2.5 rounded-full shadow-sm transition-all inline-flex items-center gap-2"
+                >
+                    <span>اطلب الآن</span>
+                    <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-Over Navigation Drawer -->
+    <div id="mobileMenu" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs" onclick="toggleMobileMenu()">
+        <div class="bg-white w-72 max-w-[85vw] h-full p-6 shadow-2xl flex flex-col justify-between" onclick="event.stopPropagation()">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b border-gray-100">
+                    <span class="text-xl font-black text-[#111111]">SAKURA SUSHI 🍣</span>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-full hover:bg-gray-100 text-gray-600">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <nav class="mt-6 flex flex-col gap-3">
+                    <a href="#menu-section" onclick="toggleMobileMenu()" class="p-3 rounded-2xl hover:bg-gray-50 font-bold text-gray-800 flex items-center gap-3">
+                        <i class="fa-solid fa-utensils text-[#00A859] w-5"></i>
+                        <span>قائمة الطعام (المنيو)</span>
+                    </a>
+                    <button onclick="toggleMobileMenu(); openCartDrawer();" class="p-3 rounded-2xl hover:bg-gray-50 font-bold text-gray-800 flex items-center gap-3 text-right">
+                        <i class="fa-solid fa-bag-shopping text-[#00A859] w-5"></i>
+                        <span>سلة الطلبات</span>
+                    </button>
+                    <a 
+                        id="drawerMenuWhatsappLink"
+                        href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="p-3 rounded-2xl hover:bg-gray-50 font-bold text-gray-800 flex items-center gap-3"
+                    >
+                        <i class="fa-brands fa-whatsapp text-[#25D366] text-lg w-5"></i>
+                        <span>محادثة واتساب مباشرة</span>
+                    </a>
+                    <a href="https://www.instagram.com/sakura_sushi1000" target="_blank" rel="noopener noreferrer" class="p-3 rounded-2xl hover:bg-gray-50 font-bold text-gray-800 flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-pink-600 text-lg w-5"></i>
+                        <span>صفحتنا على إنستجرام</span>
+                    </a>
+                    <button onclick="toggleMobileMenu(); openSettingsModal();" class="p-3 rounded-2xl hover:bg-gray-50 font-bold text-gray-800 flex items-center gap-3 text-right">
+                        <i class="fa-solid fa-gear text-gray-500 w-5"></i>
+                        <span>إعداد رقم واتساب المطعم</span>
+                    </button>
+                </nav>
+            </div>
+            <div class="pt-4 border-t border-gray-100 text-xs text-gray-500 text-center">
+                <p class="font-bold text-gray-700 mb-1">@sakura_sushi1000</p>
+                <p dir="ltr">+20 11 05016526</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section (Full-bleed Sushi Platter Photo, Dark Overlay, White Bold Headline & White Pill CTA) -->
+    <section class="relative w-full min-h-[470px] sm:min-h-[550px] flex items-center justify-center text-center overflow-hidden bg-neutral-900">
+        <img 
+            src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=1400&q=85" 
+            onerror="this.onerror=null;this.src='https://placehold.co/1200x800/1f2937/ffffff?text=SAKURA+SUSHI';"
+            alt="تشكيلة سوشي طازجة من ساكورا سوشي" 
+            class="absolute inset-0 w-full h-full object-cover object-center scale-105"
+        >
+        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto px-5 py-12 flex flex-col items-center">
+            <span class="inline-block bg-white/15 backdrop-blur-md text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4 border border-white/25">
+                @sakura_sushi1000 • طازج يومياً
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-tight tracking-tight drop-shadow-md">
+                سوشي طازج يومياً،<br>محضّر بكل حب
+            </h1>
+            <p class="mt-4 text-base sm:text-lg text-white/95 font-medium max-w-md drop-shadow">
+                اختر طلبك واضغط على الزر لإرساله فوراً...
+            </p>
+
+            <!-- Prominent White Pill Anchor Linking Directly to WhatsApp -->
+            <div class="mt-7 w-full max-w-sm flex flex-col gap-3">
+                <a 
+                    id="heroWhatsappLink"
+                    href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full bg-white hover:bg-gray-100 active:scale-98 text-[#111111] font-extrabold text-base sm:text-lg py-4 px-8 rounded-full shadow-xl transition-all flex items-center justify-center gap-2.5"
+                >
+                    <span>اطلب الآن عبر واتساب</span>
+                    <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean White Descriptive Section + Signature Wide Green Banner Bar (#00A859) -->
+    <section class="bg-white pt-8 pb-6 px-5 border-b border-gray-100">
+        <div class="max-w-2xl mx-auto">
+            <p class="text-[#1A1A1A] text-base sm:text-lg leading-relaxed font-semibold text-right sm:text-center">
+                نقدّم لك أشهى أطباق السوشي والرولز اليابانية المحضّرة يومياً من أجود أنواع السلمون والتونة والأرز الياباني الفاخر في <span class="font-extrabold text-brand-sakura">Sakura Sushi</span>. اطلب وجبتك الآن للتوصيل السريع أو الاستلام برسالة واتساب جاهزة بضغطة زر.
+            </p>
+
+            <!-- Signature Wide Green Banner Bar (#00A859) acting as a direct WhatsApp Order CTA -->
+            <div class="mt-7">
+                <a 
+                    id="greenBannerWhatsappLink"
+                    href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full bg-[#00A859] hover:bg-[#008f4c] active:scale-99 text-white font-extrabold text-center text-base sm:text-lg py-4 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2.5"
+                >
+                    <span>اطلب مباشرة عبر واتساب الآن</span>
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Sushi Menu Section -->
+    <main id="menu-section" class="max-w-5xl mx-auto px-4 pt-8 pb-12">
+        <!-- Section Header & Search -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-[#111111]">قائمة ساكورا سوشي 🍣</h2>
+                <p class="text-sm text-gray-500 mt-1">أضف الأصناف للسلة وسيتم تجهيز رابط ورسالة واتساب مفصلة بالطلب تلقائياً</p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative w-full sm:w-64">
+                <input 
+                    type="text" 
+                    id="menuSearchInput" 
+                    oninput="filterMenu()" 
+                    placeholder="ابحث عن رول، نيجيري، أو بوكس..." 
+                    class="w-full bg-gray-100 focus:bg-white border border-transparent focus:border-gray-300 rounded-full py-2.5 pr-10 pl-4 text-sm font-medium outline-none transition"
+                >
+                <i class="fa-solid fa-magnifying-glass text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"></i>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
+            <button onclick="setCategory('all')" data-cat="all" class="cat-btn active shrink-0 bg-[#111111] text-white font-bold text-sm px-5 py-2.5 rounded-full transition">
+                الكل
+            </button>
+            <button onclick="setCategory('rolls')" data-cat="rolls" class="cat-btn shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full transition">
+                رولز (Rolls)
+            </button>
+            <button onclick="setCategory('nigiri')" data-cat="nigiri" class="cat-btn shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full transition">
+                نيجيري (Nigiri)
+            </button>
+            <button onclick="setCategory('boxes')" data-cat="boxes" class="cat-btn shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full transition">
+                بوكسات (Boxes)
+            </button>
+            <button onclick="setCategory('appetizers')" data-cat="appetizers" class="cat-btn shrink-0 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full transition">
+                مقبلات (Appetizers)
+            </button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically by JavaScript -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyMenuState" class="hidden text-center py-12 bg-gray-50 rounded-3xl">
+            <p class="text-4xl mb-3">🍱</p>
+            <p class="font-bold text-gray-800 text-lg">لا توجد أصناف مطابقة لبحثك</p>
+            <button onclick="resetFilters()" class="mt-3 text-sm font-bold text-[#00A859] underline">عرض كل المنيو</button>
+        </div>
+    </main>
+
+    <!-- Footer with Instagram & Direct WhatsApp Links -->
+    <footer class="bg-gray-50 border-t border-gray-200 py-10 px-5 text-center">
+        <div class="max-w-2xl mx-auto flex flex-col items-center">
+            <span class="text-2xl font-black tracking-wide text-[#111111] uppercase">SAKURA SUSHI 🍣</span>
+            <p class="text-sm text-gray-600 mt-2">أجود أنواع السوشي الطازج يومياً • توصيل واستلام من الفرع</p>
+            
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                <a href="https://www.instagram.com/sakura_sushi1000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white border border-gray-200 hover:border-pink-400 text-gray-800 font-bold text-sm px-5 py-2.5 rounded-full shadow-2xs transition">
+                    <i class="fa-brands fa-instagram text-lg text-pink-600"></i>
+                    <span>@sakura_sushi1000</span>
+                </a>
+                <a 
+                    id="footerWhatsappLink"
+                    href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-2xs transition"
+                >
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span dir="ltr">+20 11 05016526</span>
+                </a>
+            </div>
+
+            <div class="mt-6 text-xs text-gray-400">
+                <p>مواعيد العمل يومياً: من 1:00 ظهراً حتى 1:00 صباحاً</p>
+                <button onclick="openSettingsModal()" class="mt-2 text-gray-500 hover:text-gray-800 underline">
+                    تغيير رقم واتساب استقبال الطلبات
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Floating Bar -->
+    <div id="stickyBottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-gray-200 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+            <!-- Cart Summary Trigger -->
+            <button onclick="openCartDrawer()" class="flex items-center gap-3 text-right">
+                <div class="bg-[#111111] text-white w-11 h-11 rounded-2xl flex items-center justify-center font-black text-base shrink-0">
+                    <span id="stickyCount">0</span>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 font-semibold">إجمالي الطلب</p>
+                    <p class="text-base sm:text-lg font-black text-[#111111]"><span id="stickyTotal">0</span> ج.م</p>
+                </div>
+            </button>
+
+            <!-- Primary Sticky CTA: Opens Cart Review if items exist, or Direct WhatsApp Anchor if empty -->
+            <div class="flex items-center gap-2">
+                <button id="stickyReviewBtn" onclick="openCartDrawer()" class="hidden bg-[#00A859] hover:bg-[#008f4c] active:scale-95 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-full shadow-md transition-all items-center gap-2">
+                    <span id="stickyBtnText">مراجعة وإرسال (0)</span>
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </button>
+
+                <a 
+                    id="stickyDirectWhatsappLink"
+                    href="https://wa.me/201105016526?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20SAKURA%20SUSHI%20%F0%9F%8D%A3%0A%D8%AD%D8%A7%D8%A8%D8%A8%20%D8%A3%D8%B9%D9%85%D9%84%20%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%20%D8%AC%D8%AF%D9%8A%D8%AF%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88%D8%8C%20%D9%85%D9%85%D9%83%D9%86%20%D8%AA%D8%A8%D8%B9%D8%AA%D9%88%D9%84%D9%8A%20%D8%A7%D9%84%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%D8%9F" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="bg-[#00A859] hover:bg-[#008f4c] active:scale-95 text-white font-extrabold text-sm sm:text-base py-3.5 px-6 rounded-full shadow-md transition-all inline-flex items-center gap-2"
+                >
+                    <span>اطلب واتساب الآن</span>
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Cart & Order Review Modal -->
+    <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeCartDrawer()">
+        <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🛍️</span>
+                    <h3 class="text-lg font-black text-[#111111]">مراجعة الطلب وإرساله واتساب</h3>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-full hover:bg-gray-100 text-gray-500">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- Selected Items List -->
+                <div id="cartItemsContainer" class="space-y-3">
+                    <!-- Injected via JS -->
+                </div>
+
+                <!-- Customer Details Form -->
+                <div class="pt-4 border-t border-gray-100 space-y-3.5">
+                    <h4 class="font-extrabold text-sm text-gray-800">بيانات التوصيل (تُحدّث رسالة الواتساب فوراً):</h4>
+                    
+                    <!-- Delivery Method Toggle -->
+                    <div class="grid grid-cols-2 gap-2 bg-gray-100 p-1 rounded-2xl">
+                        <button type="button" id="typeDeliveryBtn" onclick="setOrderType('توصيل للمنزل (دليفري)')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#111111] shadow-2xs transition">
+                            🛵 توصيل للمنزل
+                        </button>
+                        <button type="button" id="typePickupBtn" onclick="setOrderType('استلام من الفرع')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold text-gray-600 transition">
+                            🏪 استلام من الفرع
+                        </button>
+                    </div>
+
+                    <div>
+                        <input 
+                            type="text" 
+                            id="custName" 
+                            oninput="syncWhatsAppLinks()" 
+                            placeholder="الاسم بالكامل" 
+                            class="w-full bg-gray-50 border border-gray-200 focus:border-[#111111] rounded-2xl px-4 py-3 text-sm outline-none transition"
+                        >
+                    </div>
+                    <div id="addressFieldWrapper">
+                        <input 
+                            type="text" 
+                            id="custAddress" 
+                            oninput="syncWhatsAppLinks()" 
+                            placeholder="العنوان بالتفصيل (المنطقة / الشارع / رقم العمارة)" 
+                            class="w-full bg-gray-50 border border-gray-200 focus:border-[#111111] rounded-2xl px-4 py-3 text-sm outline-none transition"
+                        >
+                    </div>
+                    <div>
+                        <input 
+                            type="text" 
+                            id="custNotes" 
+                            oninput="syncWhatsAppLinks()" 
+                            placeholder="ملاحظات إضافية (صوص زيادة، بدون واسابي...)" 
+                            class="w-full bg-gray-50 border border-gray-200 focus:border-[#111111] rounded-2xl px-4 py-3 text-sm outline-none transition"
+                        >
+                    </div>
+                </div>
+
+                <!-- Live Formatted Message Preview Box -->
+                <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] text-sm"></i>
+                            <span>معاينة الرسالة الجاهزة للإرسال:</span>
+                        </span>
+                        <span class="text-[11px] font-mono text-emerald-700" dir="ltr" id="previewTargetPhone">+20 11 05016526</span>
+                    </div>
+                    <pre id="messagePreviewText" class="text-xs text-gray-800 whitespace-pre-wrap font-sans leading-relaxed bg-white/80 p-3 rounded-xl border border-emerald-100 max-h-36 overflow-y-auto"></pre>
+                </div>
+            </div>
+
+            <!-- Modal Footer with Real Native <a href="https://wa.me/..."> + Instant Copy Fallback -->
+            <div class="p-5 bg-gray-50 border-t border-gray-200 space-y-2.5">
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-sm font-bold text-gray-600">الإجمالي النهائي:</span>
+                    <span class="text-xl font-black text-[#111111]"><span id="drawerTotal">0</span> ج.م</span>
+                </div>
+
+                <!-- Real Native Anchor Element dynamically updated on every input/cart change -->
+                <a 
+                    id="whatsapp-checkout-link"
+                    href="https://wa.me/201105016526?text=" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full bg-[#25D366] hover:bg-[#20bd5a] active:scale-98 text-white font-black text-base py-3.5 px-6 rounded-full shadow-lg transition-all flex items-center justify-center gap-2.5"
+                >
+                    <span>إرسال الطلب جاهز عبر واتساب</span>
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                </a>
+
+                <!-- Instant Copy Order Message Button (Fallback for restricted preview iframes) -->
+                <button 
+                    type="button" 
+                    onclick="copyOrderMessage()" 
+                    class="w-full bg-white hover:bg-gray-100 active:scale-98 text-[#111111] border border-gray-300 font-bold text-sm py-3 px-5 rounded-full transition-all flex items-center justify-center gap-2"
+                >
+                    <i class="fa-regular fa-copy text-base text-gray-600"></i>
+                    <span>نسخ رسالة الطلب (للإرسال يدوياً)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Store Owner WhatsApp Number Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="closeSettingsModal()">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+                <h3 class="font-black text-lg text-[#111111]">⚙️ إعداد رقم واتساب المطعم</h3>
+                <button onclick="closeSettingsModal()" class="p-2 rounded-full hover:bg-gray-100 text-gray-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-gray-600 mt-3 leading-relaxed">
+                الرقم الافتراضي المربوط حالياً هو <strong dir="ltr">+20 11 05016526</strong>. يمكنك تعديله أدناه بكود الدولة بدون علامة <code class="bg-gray-100 px-1 rounded">+</code>:
+            </p>
+            <div class="mt-4">
+                <label class="block text-xs font-bold text-gray-700 mb-1.5">رقم الواتساب:</label>
+                <input type="tel" id="whatsappNumberInput" dir="ltr" placeholder="201105016526" value="201105016526" class="w-full bg-gray-50 border border-gray-300 focus:border-[#00A859] rounded-2xl px-4 py-3 text-base font-mono text-left outline-none">
+            </div>
+            <div class="mt-5 flex gap-2">
+                <button onclick="saveWhatsAppNumber()" class="flex-1 bg-[#111111] hover:bg-neutral-800 text-white font-bold py-3 rounded-full text-sm transition">
+                    حفظ الرقم
+                </button>
+                <button onclick="closeSettingsModal()" class="px-5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-3 rounded-full text-sm transition">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastNotification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-[#111111] text-white text-sm font-bold px-5 py-3 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-[#25D366]"></i>
+        <span id="toastText">تمت الإضافة للسلة</span>
+    </div>
+
+    <script>
+        // Hardcoded Default WhatsApp Number for Sakura Sushi (+20 11 05016526)
+        const DEFAULT_WHATSAPP_NUMBER = '201105016526';
+        let storeWhatsAppNumber = localStorage.getItem('sakura_wa_number') || DEFAULT_WHATSAPP_NUMBER;
+
+        // Sushi Menu Items (Rolls, Nigiri, Boxes, Appetizers)
+        const menuItems = [
+            {
+                id: 1,
+                name: 'ساكورا سبيشال رول (8 قطع)',
+                category: 'rolls',
+                price: 185,
+                badge: 'الأكثر طلباً 🔥',
+                description: 'سلمون طازج، أفوكادو، جبنة فيلادلفيا مغطى بصوص الترياكي والسمسم المحمص.',
+                image: 'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 2,
+                name: 'كريسبي كاليفورنيا رول (8 قطع)',
+                category: 'rolls',
+                price: 155,
+                badge: 'مقرمش',
+                description: 'أصابع الكابوريا، خيار طازج، أفوكادو مع طبقة مقرمشة وصوص سبايسي مايونيز.',
+                image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 3,
+                name: 'دراجون جمبري تمبورا (8 قطع)',
+                category: 'rolls',
+                price: 210,
+                badge: 'مميز',
+                description: 'جمبري تمبورا مقرمش محشو بالأفوكادو ومغطى بشرائح الأوناجي وصوص الإيل.',
+                image: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 4,
+                name: 'سلمون نيجيري طازج (4 قطع)',
+                category: 'nigiri',
+                price: 140,
+                badge: 'طازج يومياً',
+                description: 'شرائح سلمون نرويجي طازج فوق أرز السوشي الياباني المتبل بعناية.',
+                image: 'https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 5,
+                name: 'تونة وإبي نيجيري ميكس (6 قطع)',
+                category: 'nigiri',
+                price: 175,
+                badge: '',
+                description: 'تشكيلة فاخرة من التونة الحمراء والجمبري المطهو فوق أرز السوشي.',
+                image: 'https://images.unsplash.com/photo-1562802378-063ec186a863?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 6,
+                name: 'بوكس ساكورا ميكس (24 قطعة)',
+                category: 'boxes',
+                price: 420,
+                badge: 'توفير ⭐',
+                description: 'تشكيلة متنوعة: 8 ساكورا رول + 8 كريسبي كاليفورنيا + 4 سلمون ماكي + 4 نيجيري.',
+                image: 'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 7,
+                name: 'بوكس العائلة والأصحاب (40 قطعة)',
+                category: 'boxes',
+                price: 680,
+                badge: 'الأفضل للمشاركة',
+                description: '40 قطعة من أشهر الرولز الساخنة والباردة مع صوص الصويا والزنجبيل والواسابي.',
+                image: 'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 8,
+                name: 'ديناميت شريمب مقرمش',
+                category: 'appetizers',
+                price: 145,
+                badge: 'مقبلات',
+                description: 'قطع الجمبري المقرمشة المغطاة بصوص الديناميت الكريمي الحار قليلاً.',
+                image: 'https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 9,
+                name: 'إدامامي بالملح البحري',
+                category: 'appetizers',
+                price: 75,
+                badge: 'صحي',
+                description: 'فول الصويا الأخضر المطهو على البخار مع رشة ملح بحري خفيف.',
+                image: 'https://images.unsplash.com/photo-1615361200141-f45040f367be?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // App State
+        let cart = {};
+        let currentCategory = 'all';
+        let orderType = 'توصيل للمنزل (دليفري)';
+
+        // Build the Formatted Arabic WhatsApp Message
+        function buildOrderMessage() {
+            const entries = Object.entries(cart);
+            const custName = document.getElementById('custName').value.trim();
+            const custAddress = document.getElementById('custAddress').value.trim();
+            const custNotes = document.getElementById('custNotes').value.trim();
+
+            if (entries.length === 0) {
+                let quickMsg = `أهلاً *SAKURA SUSHI* 🍣\nحابب أعمل أوردر جديد من المنيو، ممكن تبعتولي التفاصيل أو العروض المتاحة اليوم؟`;
+                if (custName) quickMsg += `\n👤 *الاسم:* ${custName}`;
+                if (orderType) quickMsg += `\n🚚 *طريقة الاستلام:* ${orderType}`;
+                if (orderType.includes('توصيل') && custAddress) quickMsg += `\n📍 *العنوان:* ${custAddress}`;
+                if (custNotes) quickMsg += `\n📝 *ملاحظات:* ${custNotes}`;
+                return quickMsg;
+            }
+
+            let itemsLines = '';
+            let total = 0;
+
+            entries.forEach(([id, qty], index) => {
+                const item = menuItems.find(i => i.id === Number(id));
+                if (item) {
+                    const lineTotal = item.price * qty;
+                    total += lineTotal;
+                    itemsLines += `${index + 1}. *${item.name}* × ${qty} = ${lineTotal} ج.م\n`;
+                }
+            });
+
+            let message = `أهلاً *SAKURA SUSHI* 🍣\n`;
+            message += `حابب أطلب الأوردر التالي:\n\n`;
+            message += `📋 *تفاصيل الطلب:*\n${itemsLines}\n`;
+            message += `💰 *الإجمالي:* ${total} ج.م\n`;
+            message += `🚚 *طريقة الاستلام:* ${orderType}\n`;
+            if (custName) message += `👤 *الاسم:* ${custName}\n`;
+            if (orderType.includes('توصيل') && custAddress) message += `📍 *العنوان:* ${custAddress}\n`;
+            if (custNotes) message += `📝 *ملاحظات:* ${custNotes}\n`;
+            message += `\nشكراً لكم! 🌸`;
+
+            return message;
+        }
+
+        // Synchronize all <a href="https://wa.me/..."> links and Live Message Preview
+        function syncWhatsAppLinks() {
+            const cleanNumber = (storeWhatsAppNumber || DEFAULT_WHATSAPP_NUMBER).replace(/[^0-9]/g, '') || DEFAULT_WHATSAPP_NUMBER;
+            const formattedMessage = buildOrderMessage();
+            const encodedText = encodeURIComponent(formattedMessage);
+            const fullWhatsAppUrl = `https://wa.me/${cleanNumber}?text=${encodedText}`;
+
+            // Update Checkout Modal Link
+            const checkoutLink = document.getElementById('whatsapp-checkout-link');
+            if (checkoutLink) {
+                checkoutLink.href = fullWhatsAppUrl;
+            }
+
+            // Update Preview Box Text & Target Phone
+            const previewBox = document.getElementById('messagePreviewText');
+            if (previewBox) {
+                previewBox.textContent = formattedMessage;
+            }
+            const targetPhoneEl = document.getElementById('previewTargetPhone');
+            if (targetPhoneEl) {
+                targetPhoneEl.textContent = `+${cleanNumber}`;
+            }
+
+            // Update Page-Level Direct Links so they always carry the latest cart/greeting
+            const directIds = [
+                'headerWhatsappLink',
+                'drawerMenuWhatsappLink',
+                'heroWhatsappLink',
+                'greenBannerWhatsappLink',
+                'footerWhatsappLink',
+                'stickyDirectWhatsappLink'
+            ];
+            directIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = fullWhatsAppUrl;
+            });
+        }
+
+        // Copy Order Message to Clipboard (Fallback for sandboxed iframes)
+        function copyOrderMessage() {
+            const message = buildOrderMessage();
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = message;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, 99999);
+
+            try {
+                const copied = document.execCommand('copy');
+                if (copied) {
+                    showToast('تم نسخ رسالة الطلب! الصقها في واتساب الآن ✓');
+                } else {
+                    showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص من المعاينة أعلاه');
+                }
+            } catch (err) {
+                showToast('يمكنك تحديد النص من المعاينة أعلاه ونسخه');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        // Render Menu Items
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const emptyState = document.getElementById('emptyMenuState');
+            const searchQuery = document.getElementById('menuSearchInput').value.trim().toLowerCase();
+
+            const filtered = menuItems.filter(item => {
+                const matchesCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery) || item.description.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const qty = cart[item.id] || 0;
+                return `
+                <article class="bg-white border border-gray-100 rounded-3xl overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 bg-gray-100 overflow-hidden">
+                            <img 
+                                src="${item.image}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x400/f3f4f6/111111?text=Sakura+Sushi';"
+                                alt="${item.name}" 
+                                class="w-full h-full object-cover hover:scale-105 transition duration-500"
+                                loading="lazy"
+                            >
+                            ${item.badge ? `<span class="absolute top-3 right-3 bg-[#111111]/85 backdrop-blur-xs text-white text-xs font-bold px-3 py-1 rounded-full">${item.badge}</span>` : ''}
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-extrabold text-base sm:text-lg text-[#111111] leading-snug">${item.name}</h3>
+                                <span class="shrink-0 font-black text-base text-[#00A859]">${item.price} ج.م</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-500 mt-2 leading-relaxed">${item.description}</p>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4 pt-1">
+                        ${qty === 0 ? `
+                            <button onclick="addToCart(${item.id})" class="w-full bg-gray-100 hover:bg-[#111111] hover:text-white active:scale-98 text-[#111111] font-extrabold text-sm py-3 px-4 rounded-full transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>أضف للسلة</span>
+                            </button>
+                        ` : `
+                            <div class="flex items-center justify-between bg-[#111111] text-white rounded-full p-1">
+                                <button onclick="updateQty(${item.id}, 1)" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                </button>
+                                <span class="font-black text-sm">${qty} في السلة</span>
+                                <button onclick="updateQty(${item.id}, -1)" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold transition">
+                                    <i class="fa-solid fa-minus text-xs"></i>
+                                </button>
+                            </div>
+                        `}
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        // Category & Search Controls
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-gray-100', 'text-gray-800', 'hover:bg-gray-200');
+                    btn.classList.add('bg-[#111111]', 'text-white');
+                } else {
+                    btn.classList.add('bg-gray-100', 'text-gray-800', 'hover:bg-gray-200');
+                    btn.classList.remove('bg-[#111111]', 'text-white');
+                }
+            });
+            renderMenu();
+        }
+
+        function filterMenu() {
+            renderMenu();
+        }
+
+        function resetFilters() {
+            document.getElementById('menuSearchInput').value = '';
+            setCategory('all');
+        }
+
+        function focusSearch() {
+            const section = document.getElementById('menu-section');
+            section.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('menuSearchInput').focus();
+            }, 400);
+        }
+
+        // Cart Operations
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            updateCartUI();
+            const item = menuItems.find(i => i.id === id);
+            showToast(`تمت إضافة "${item.name}" للسلة`);
+        }
+
+        function updateQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id] += delta;
+            if (cart[id] <= 0) {
+                delete cart[id];
+            }
+            updateCartUI();
+        }
+
+        function getCartTotals() {
+            let count = 0;
+            let total = 0;
+            for (const [id, qty] of Object.entries(cart)) {
+                const item = menuItems.find(i => i.id === Number(id));
+                if (item) {
+                    count += qty;
+                    total += item.price * qty;
+                }
+            }
+            return { count, total };
+        }
+
+        function updateCartUI() {
+            renderMenu();
+            const { count, total } = getCartTotals();
+
+            // Header Badge
+            const headerBadge = document.getElementById('headerCartBadge');
+            if (count > 0) {
+                headerBadge.textContent = count;
+                headerBadge.classList.remove('hidden');
+            } else {
+                headerBadge.classList.add('hidden');
+            }
+
+            // Sticky Bottom Bar
+            document.getElementById('stickyCount').textContent = count;
+            document.getElementById('stickyTotal').textContent = total;
+            document.getElementById('drawerTotal').textContent = total;
+
+            const stickyReviewBtn = document.getElementById('stickyReviewBtn');
+            const stickyDirectLink = document.getElementById('stickyDirectWhatsappLink');
+
+            if (count > 0) {
+                document.getElementById('stickyBtnText').textContent = `مراجعة وإرسال (${count})`;
+                stickyReviewBtn.classList.remove('hidden');
+                stickyReviewBtn.classList.add('inline-flex');
+                stickyDirectLink.classList.add('hidden');
+            } else {
+                stickyReviewBtn.classList.add('hidden');
+                stickyReviewBtn.classList.remove('inline-flex');
+                stickyDirectLink.classList.remove('hidden');
+            }
+
+            renderCartDrawerItems();
+            syncWhatsAppLinks();
+        }
+
+        function renderCartDrawerItems() {
+            const container = document.getElementById('cartItemsContainer');
+            const entries = Object.entries(cart);
+
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-5 bg-gray-50 rounded-2xl">
+                        <p class="text-3xl mb-1.5">🍣</p>
+                        <p class="font-bold text-gray-800 text-sm">سلتك فارغة حالياً</p>
+                        <p class="text-xs text-gray-500 mt-1">يمكنك إضافة أصناف من المنيو أو إرسال رسالة طلب عامة مباشرة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = entries.map(([id, qty]) => {
+                const item = menuItems.find(i => i.id === Number(id));
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-gray-50 p-3 rounded-2xl">
+                        <div class="flex-1">
+                            <p class="font-extrabold text-sm text-[#111111]">${item.name}</p>
+                            <p class="text-xs font-bold text-[#00A859] mt-0.5">${item.price * qty} ج.م</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-full px-2 py-1">
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-full hover:bg-gray-100 font-bold text-sm">+</button>
+                            <span class="font-black text-sm min-w-[20px] text-center">${qty}</span>
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-full hover:bg-gray-100 font-bold text-sm">-</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Order Delivery/Pickup Toggle
+        function setOrderType(type) {
+            orderType = type;
+            const deliveryBtn = document.getElementById('typeDeliveryBtn');
+            const pickupBtn = document.getElementById('typePickupBtn');
+            const addressWrapper = document.getElementById('addressFieldWrapper');
+
+            if (type.includes('توصيل')) {
+                deliveryBtn.classList.add('bg-white', 'text-[#111111]', 'shadow-2xs');
+                deliveryBtn.classList.remove('text-gray-600');
+                pickupBtn.classList.remove('bg-white', 'text-[#111111]', 'shadow-2xs');
+                pickupBtn.classList.add('text-gray-600');
+                addressWrapper.classList.remove('hidden');
+            } else {
+                pickupBtn.classList.add('bg-white', 'text-[#111111]', 'shadow-2xs');
+                pickupBtn.classList.remove('text-gray-600');
+                deliveryBtn.classList.remove('bg-white', 'text-[#111111]', 'shadow-2xs');
+                deliveryBtn.classList.add('text-gray-600');
+                addressWrapper.classList.add('hidden');
+            }
+            syncWhatsAppLinks();
+        }
+
+        // Modals & Drawers Controls
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        function openCartDrawer() {
+            renderCartDrawerItems();
+            syncWhatsAppLinks();
+            document.getElementById('cartDrawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cartDrawer').classList.add('hidden');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('whatsappNumberInput').value = storeWhatsAppNumber;
+            document.getElementById('settingsModal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').classList.add('hidden');
+        }
+
+        function saveWhatsAppNumber() {
+            const inputVal = document.getElementById('whatsappNumberInput').value.trim().replace(/[^0-9]/g, '');
+            if (inputVal.length < 8) {
+                showToast('يرجى إدخال رقم واتساب صحيح بكود الدولة');
+                return;
+            }
+            storeWhatsAppNumber = inputVal;
+            localStorage.setItem('sakura_wa_number', inputVal);
+            syncWhatsAppLinks();
+            closeSettingsModal();
+            showToast('تم حفظ رقم الواتساب وتحديث الروابط ✓');
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastText').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2600);
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
